@@ -46,7 +46,7 @@ button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-
 <header class="band hero">
 <div class="in">
 <h1>Staff engineer and quantum: a 14-week sprint</h1>
-<p class="mut">21 Dec 2026 to 28 Mar 2027. Two tracks side by side: <b>Java &amp; AI platform</b> (about 9 h a week) and <b>quantum computing</b> (about 4 h a week). From April you apply. Aim for a senior offer of €88–95k, and test the quantum market at the same time.</p>
+<p class="mut">21 Dec 2026 to 28 Mar 2027. Two tracks side by side: <b>Java &amp; AI platform</b> (about 9 h a week) and <b>quantum computing</b> (about 4 h a week). From April you apply for senior and staff roles, and test the quantum market at the same time.</p>
 <div class="hgrid">
 <div>
 <div class="slab"><b id="pct">0%</b><span id="cnt">0 of 0 tasks done</span><span id="wkpos">Week 1 of 14</span></div>
@@ -67,7 +67,11 @@ button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
 nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap}
-nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}nav a:hover{background:var(--card)}
+nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}nav a:hover{background:var(--card)}
+nav a.on{background:var(--y);color:#101418}
+.sal{filter:blur(6px);opacity:.45;user-select:none;transition:filter .2s,opacity .2s}
+.salshow .sal{filter:none;opacity:1;user-select:auto}
+.salbtn{margin:4px 0 12px}
 @media(max-width:900px){nav{position:static}}
 </style>
 <nav><div class="scroll">
@@ -436,12 +440,14 @@ sum(rate(llm_cost_eur_total[5m]))
 
 <section class="band" id="april"><div class="in">
 <h2>April onward: turn the work into offers</h2>
-<div class="two">
+<p class="small mut">Salary details are hidden. Press the button to show them; they're hidden again every time the page loads.</p>
+<button type="button" class="salbtn" id="salbtn" aria-pressed="false">Show salary details</button>
+<div class="two" id="salzone">
 <div>
 <h3>Java &amp; AI platform (main path)</h3>
 <ul>
 <li>Apply to 20–30 roles: senior or staff backend, AI platform engineer, ML platform engineer.</li>
-<li>Target: <b>€88–95k</b> for senior at strong product companies; <b>€100k+</b> for staff or big tech. Don't state your current €71k first; give your target.</li>
+<li class="sal">Target: <b>€88–95k</b> for senior at strong product companies; <b>€100k+</b> for staff or big tech. Don't state your current €71k first; give your target.</li>
 <li>Lead with your capstone, cost-per-request dashboard and eval gate. Few candidates can show all three.</li>
 <li>Optional later: iSAQB CPSA-Advanced (builds on your CPSA-F and carries weight in Germany), or AWS Solutions Architect Professional.</li>
 </ul>
@@ -452,11 +458,11 @@ sum(rate(llm_cost_eur_total[5m]))
 <li>Photonic first: Q.ANT, Quandela, QuiX Quantum, ORCA, Xanadu, PsiQuantum, Pixel Photonics.</li>
 <li>Others: IQM, planqc, IBM (Ehningen), HQS, Kipu Quantum, DLR Quantum Computing Initiative, Fraunhofer, consultancies with quantum teams.</li>
 <li>Apply as a <b>quantum software / platform engineer</b>: your Java, cloud and API skills plus your Grover portfolio.</li>
-<li>Floor: about €80k unless the equity is compelling.</li>
+<li class="sal">Floor: about €80k unless the equity is compelling.</li>
 </ul>
 </div>
 </div>
-<p class="small mut">Salary figures and company lists are estimates as of mid-2026; check current openings and pay bands.</p>
+<p class="small mut">Company lists, and the salary figures once shown, are estimates as of mid-2026; check current openings and pay bands.</p>
 </div></section>
 
 <section class="band" id="backup" style="background:var(--card)"><div class="in">
@@ -867,6 +873,22 @@ document.getElementById('gst').onclick=step;
 document.getElementById('gre').onclick=reset;
 gn.onchange=reset;
 reset();
+
+/* Salary reveal (never remembered, hidden on every load) */
+const sb=document.getElementById('salbtn'),sz=document.getElementById('salzone');
+sb.onclick=()=>{const on=sz.classList.toggle('salshow');sb.textContent=on?'Hide salary details':'Show salary details';sb.setAttribute('aria-pressed',String(on));};
+
+/* Highlight the active section tab */
+const navLinks=[...document.querySelectorAll('nav a')];
+const secs=navLinks.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const navBox=document.querySelector('nav .scroll');
+function setOn(id){for(const a of navLinks){const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const l=a.offsetLeft-navBox.offsetLeft,r=l+a.offsetWidth;if(l<navBox.scrollLeft)navBox.scrollLeft=l-16;else if(r>navBox.scrollLeft+navBox.clientWidth)navBox.scrollLeft=r-navBox.clientWidth+16;}else a.removeAttribute('aria-current');}}
+let hold=0;
+function spy(){if(Date.now()<hold)return;let id=secs[0].id;for(const s of secs){if(s.getBoundingClientRect().top<=140)id=s.id;}
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id=secs[secs.length-1].id;setOn(id);}
+let spyQ=false;addEventListener('scroll',()=>{if(!spyQ){spyQ=true;requestAnimationFrame(()=>{spyQ=false;spy();});}},{passive:true});
+for(const a of navLinks)a.addEventListener('click',()=>{hold=Date.now()+700;setOn(a.getAttribute('href').slice(1));});
+spy();
 
 addEventListener('claude:export',e=>{const rows=[...document.querySelectorAll('.ckb')].map(c=>({Item:c.nextElementSibling.textContent,Done:c.checked?'yes':'no'}));e.detail.setRows('#weeks',rows);});
 }
