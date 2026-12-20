@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career sprint plan</title>
+<meta name="claude:search" content="A 14-week study and career plan that runs two tracks side by side: staff-level Java and AI platform engineering, and quantum computing. It has weekly checklists you can tick off and save, self-rating menus, explanations of trade-offs, a capstone platform design with cost per request and latency budgets, and a beginner's guide to quantum computing with an interactive Grover search simulator. Think of it as a study roadmap, learning tracker or personal syllabus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#566474,#9aa8b6);--line:light-dark(#e2e6eb,#27313b);--card:light-dark(#f5f7f9,#171d24);--y:#ffd84a;--q:light-dark(#2f5b8f,#8fb5e3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;font-weight:800}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px;margin-top:1.4em}
+p{max-width:70ch}a{color:var(--q)}.mut{color:var(--mut)}.small{font-size:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--q);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:18ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:24px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.slab{background:var(--y);color:#101418;border-radius:14px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end}
+.slab b{font-size:clamp(48px,8vw,76px);line-height:1;font-weight:800}.slab span{font-size:16px;font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:18px;height:120px;align-items:end}
+.strip a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-decoration:none;color:var(--mut);font-size:12px;text-align:center}
+.strip .tr{flex:1;background:var(--card);border-radius:4px;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--line)}
+.strip .fl{width:100%;background:var(--ink)}.strip a.now .tr{outline:2px solid var(--y);outline-offset:1px}
+.now-card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--card)}
+.now-card h3{margin-top:0}.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--line);margin-right:6px}
+.tq{background:var(--q);color:var(--bg)}
+.rhythm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;font-size:13px}
+.rhythm div{padding:8px 6px;border-radius:8px;background:var(--bg);border:1px solid var(--line);text-align:center}.rhythm div.q{border-color:var(--q)}
+@media(max-width:480px){.rhythm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<header class="band hero">
+<div class="in">
+<h1>Staff engineer and quantum: a 14-week sprint</h1>
+<p class="mut">21 Dec 2026 to 28 Mar 2027. Two tracks side by side: <b>Java &amp; AI platform</b> (about 9 h a week) and <b>quantum computing</b> (about 4 h a week). From April you apply. Aim for a senior offer of €88–95k, and test the quantum market at the same time.</p>
+<div class="hgrid">
+<div>
+<div class="slab"><b id="pct">0%</b><span id="cnt">0 of 0 tasks done</span><span id="wkpos">Week 1 of 14</span></div>
+<div class="strip" id="strip" aria-label="Progress per week"></div>
+</div>
+<div class="now-card" id="nowcard">
+<h3>This week</h3>
+<div id="nowbody" class="small"></div>
+<p class="small mut" style="margin:14px 0 4px">Suggested weekly rhythm (adjust freely)</p>
+<div class="rhythm">
+<div>Mon<br>Java 1.5 h</div><div class="q">Tue<br>Quantum 1.5 h</div><div>Wed<br>Java 1.5 h</div><div>Thu<br>Java 1.5 h</div><div>Fri<br>Rest</div><div>Sat<br>Build 4.5 h</div><div class="q">Sun<br>Quantum 2.5 h + review</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap}
+nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}nav a:hover{background:var(--card)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="scroll">
+<a href="#plan">Weekly plan</a><a href="#check">Java &amp; AI checklists</a><a href="#tradeoffs">Trade-offs</a><a href="#capstone">Capstone platform</a><a href="#staff">Staff signals</a><a href="#qbasics">Quantum basics</a><a href="#grover">Grover simulator</a><a href="#qcheck">Quantum checklist</a><a href="#april">April onward</a><a href="#backup">Backup</a>
+</div></nav>
+
+<style>
+.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--bg)}
+.wk[open]{background:var(--card)}
+.wk summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;padding:14px 18px;align-items:center;min-height:44px}
+.wk summary::-webkit-details-marker{display:none}
+.wn{font-weight:800}.wd{color:var(--mut);font-size:14px}.wt{grid-column:1/-1;font-size:15px}.wc{font-weight:700;font-size:14px;grid-row:1;grid-column:3}
+.wk.cur{border:2px solid var(--y)}.wk.done .wc{background:var(--y);color:#101418;border-radius:99px;padding:0 8px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding:0 18px 8px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col h4{margin:6px 0 8px;font-size:15px}.col.q h4{color:var(--q)}
+ul.ck{list-style:none;padding:0;margin:0}
+ul.ck li{border-top:1px solid var(--line)}
+ul.ck label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:9px 0;cursor:pointer;min-height:44px;align-items:start}
+ul.ck input{width:20px;height:20px;margin:3px 0 0;accent-color:#101418}
+ul.ck input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--mut)}
+.k{display:inline-block;font-size:12px;font-weight:800;padding:0 7px;border-radius:5px;margin-right:6px;border:1px solid var(--line)}
+.kS{background:light-dark(#eef1f4,#232b34)}.kB{background:var(--y);color:#101418;border-color:var(--y)}.kM{background:light-dark(#e3ecf7,#1d2d42)}.kL{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.notes{padding:0 18px 16px}.notes label{font-size:14px;color:var(--mut);display:block}
+textarea{width:100%;min-height:70px;font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:0 0 16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+</style>
+<section class="band" id="plan"><div class="in">
+<h2>Weekly plan, side by side</h2>
+<p>Each week has a Java &amp; AI platform track (left) and a quantum track (right). The capstone platform grows a bit every week, so by March you have a working system to show. Ticks and notes are saved in this browser; use <a href="#backup">Backup</a> to move them to another device.</p>
+<div class="legend"><span><span class="k kS">Study</span>concepts to understand</span><span><span class="k kB">Build</span>capstone work</span><span><span class="k kM">Measure</span>numbers you collect</span><span><span class="k kL">Staff</span>leadership signal at work</span></div>
+<div class="tools"><button id="openall" type="button">Open all weeks</button><button id="closeall" type="button">Close all</button><button id="gonow" type="button">Jump to this week</button></div>
+<div id="weeks"></div>
+<p class="small mut">29–31 March is buffer: catch up on unticked items and review your notes before April.</p>
+</div></section>
+
+<style>
+#check{background:var(--card)}
+.grp{border-top:2px solid var(--ink);padding-top:18px;margin-top:30px}
+.grp-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.grp-h h3{margin:0}.gc{font-weight:700;font-size:14px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.side{font-size:15px}.side h4{margin:10px 0 4px;font-size:15px}.side ul{margin:0;padding-left:20px}
+.rate{display:flex;gap:8px;align-items:center;font-size:14px}
+</style>
+<section class="band" id="check"><div class="in">
+<h2>Java &amp; AI platform: what “expert” means</h2>
+<p>Tick an item when you can <b>explain it to a colleague without notes, and say when you would not use it</b>. That's the bar for staff level. Use the self-rating menu to track your depth: <i>Not yet</i> → <i>Basic</i> (used it) → <i>Working</i> (built and operated it) → <i>Expert</i> (can design, debug at 3 a.m., teach it and defend the trade-offs).</p>
+<div id="groups"></div>
+</div></section>
+
+<style>
+.def{background:var(--y);color:#101418;border-radius:14px;padding:20px 24px;max-width:900px}
+.def p{margin:.3em 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 8px;padding:0;list-style:none;counter-reset:s}
+.steps li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;counter-increment:s;background:var(--card)}
+.steps li::before{content:"Step " counter(s);display:block;font-size:13px;font-weight:800;color:var(--mut)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;line-height:1.5}
+</style>
+<section class="band" id="tradeoffs"><div class="in">
+<h2>Trade-offs: what they are and how to handle them</h2>
+<div class="def">
+<p><b>A trade-off is a decision where improving one quality makes another worse.</b> There is rarely a “best” option, only the best one <i>for this context</i>. Staff engineers stand out because they make the trade-off explicit: they name what they are giving up, why that's acceptable here, and what would make them change their mind.</p>
+</div>
+<p style="margin-top:18px">The qualities you usually trade against each other: latency, throughput, consistency, availability, cost, simplicity, time to deliver, security, flexibility and, in AI systems, answer quality.</p>
+<h3>How to work through any trade-off</h3>
+<ol class="steps">
+<li>State the decision and the context: load, users, deadlines, team skills.</li>
+<li>List 2–3 real options, including “do nothing” or “simplest thing”.</li>
+<li>Name the quality attributes each option helps or hurts, with numbers if you can.</li>
+<li>Pick what matters most <i>here</i>, often from an SLO, a cost limit or a business rule.</li>
+<li>Decide, and write the consequences: what you accept and what you'll monitor.</li>
+<li>Set a reversal trigger: “if p95 is over 500 ms or staleness causes complaints, revisit.”</li>
+</ol>
+<h3>Worked examples</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Decision</th><th>Option A gives you</th><th>Option B gives you</th><th>What decides it</th></tr></thead>
+<tbody>
+<tr><td>Cache TTL for depot opening hours</td><td>Long TTL (1 h): fast, cheap, low DB load, but can be stale</td><td>Short TTL (30 s): fresh data, more DB load and cost</td><td>How much staleness the business tolerates. Middle way: long TTL plus event-driven eviction when hours change.</td></tr>
+<tr><td>Reading parcel status after the user changed it</td><td>Read from the primary DB: strong consistency, more load on the primary</td><td>Read from a replica: scales well, but the user may see their old value</td><td>Read-your-writes only for the user who changed it (route their reads to the primary for a few seconds); everyone else reads replicas.</td></tr>
+<tr><td>Kafka key for tracking events</td><td>Key = parcelId: events for one parcel stay in order</td><td>No key or random key: even load across partitions, no ordering</td><td>Whether consumers need per-parcel order (they usually do). Watch for hot keys, such as one huge bulk customer.</td></tr>
+<tr><td>Service-to-service call</td><td>Synchronous REST: simple, immediate answer, easy to debug</td><td>Asynchronous event: decoupled, survives outages, absorbs bursts</td><td>Does the caller need the answer now? If not, use events, and accept eventual consistency and harder tracing.</td></tr>
+<tr><td>Delivery guarantee</td><td>Exactly-once (Kafka transactions): fewer duplicates, more complexity and latency</td><td>At-least-once plus idempotent consumer: simple, fast, duplicates handled in code</td><td>Usually B. Exactly-once only holds inside Kafka; side effects (DB, email, API) still need idempotency.</td></tr>
+<tr><td>LLM model size</td><td>Large model: better answers, higher cost and latency</td><td>Small model: about 10× cheaper and faster, weaker on hard questions</td><td>Measure both on your eval set. Often route: small model for classification and simple questions, large one for the rest.</td></tr>
+<tr><td>How many chunks to retrieve (k)</td><td>k = 10: higher recall</td><td>k = 3: lower cost and latency, less distracting context</td><td>Plot recall@k and answer faithfulness against cost on the eval set; choose the knee of the curve. A reranker lets you fetch 20 and send 4.</td></tr>
+<tr><td>Semantic cache similarity threshold</td><td>0.85: high hit rate, big savings</td><td>0.97: few hits, almost no wrong cached answers</td><td>The cost of a wrong answer. Customer-facing or legal topics need a high threshold, or no semantic cache at all.</td></tr>
+<tr><td>Architecture style</td><td>Microservices: independent deploys and scaling per team</td><td>Modular monolith: simpler operations, fast local calls, easy refactoring</td><td>Number of teams and how independent they must be. With one team, a modular monolith often wins.</td></tr>
+<tr><td>Resilience level</td><td>Multi-region active-active: survives a region failure</td><td>Single region, multi-AZ: roughly half the cost, much simpler</td><td>RTO/RPO the business really needs, and the cost of downtime per hour against the cost of the extra region.</td></tr>
+</tbody></table></div>
+<h3>Write it down as an ADR (copy this template)</h3>
+<button type="button" class="copy" data-copy="adr">Copy template</button>
+<pre id="adr">ADR-00X: &lt;decision title&gt;
+Status: proposed | accepted | superseded by ADR-00Y
+Context: what problem, what constraints (load, SLOs, budget, team, deadline)
+Options considered:
+  A) ...  + gains ...  − costs ...
+  B) ...  + gains ...  − costs ...
+Decision: we choose ... because ... matters most here
+Consequences: we accept ...; we will monitor ... (metric, dashboard)
+Revisit when: &lt;measurable trigger&gt;</pre>
+</div></section>
+
+<style>
+#capstone{background:var(--card)}
+.flow{display:grid;gap:14px;margin:20px 0}
+.lane{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.lane h4{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.box{border:1.5px solid var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;background:var(--bg)}
+.box.y{background:var(--y);color:#101418;border-color:#101418}.box.s{border-style:dashed}
+.ar{color:var(--mut);font-weight:800}
+.lat{display:grid;gap:6px;margin:14px 0}
+.lr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.lb{height:18px;background:var(--line);border-radius:4px;overflow:hidden}.lb i{display:block;height:100%;background:var(--ink)}.lr.big .lb i{background:var(--y)}
+.lr b{text-align:right}
+@media(max-width:480px){.lr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.2em}}
+</style>
+<section class="band" id="capstone"><div class="in">
+<h2>Capstone: “ParcelMind”, one platform that covers everything</h2>
+<p>An AI assistant platform for a <b>fictional</b> parcel network. Support staff ask questions about shipping policies (RAG over documents), and an agent can track parcels, find depots and open tickets through MCP tools. It uses every skill on your list: Java, Spring, Kafka, Postgres/pgvector, Redis, Docker, Kubernetes, AWS, OpenTelemetry/Grafana, evaluation, guardrails, cost and latency control. <b>Use only synthetic data and your own code, never your employer's.</b></p>
+
+<div class="flow">
+<div class="lane"><h4>Ingest path (event-driven)</h4><div class="row">
+<span class="box">Upload API</span><span class="ar">→</span><span class="box">doc-ingest-service<br><span class="small mut">Postgres + outbox</span></span><span class="ar">→</span><span class="box y">Kafka: document-events</span><span class="ar">→</span><span class="box">embedding-worker<br><span class="small mut">chunk, embed, idempotent, DLQ</span></span><span class="ar">→</span><span class="box">Postgres + pgvector</span>
+</div></div>
+<div class="lane"><h4>Ask path (request–response, streamed)</h4><div class="row">
+<span class="box">Client / chat UI</span><span class="ar">→</span><span class="box">assistant-service<br><span class="small mut">Spring AI gateway</span></span><span class="ar">→</span><span class="box">input guardrails</span><span class="ar">→</span><span class="box">retrieval-service<br><span class="small mut">hybrid search, rerank, Redis cache</span></span><span class="ar">→</span><span class="box y">LLM provider<br><span class="small mut">model router</span></span><span class="ar">→</span><span class="box">output guardrails</span>
+</div></div>
+<div class="lane"><h4>Agent path (MCP tools)</h4><div class="row">
+<span class="box">assistant-service agent loop</span><span class="ar">⇄</span><span class="box">parcel-tools MCP server<br><span class="small mut">track_parcel, find_depot, create_ticket</span></span><span class="ar">→</span><span class="box">parcel-service<br><span class="small mut">fake data + tracking events</span></span>
+</div></div>
+<div class="lane"><h4>Platform, quality and observability (around everything)</h4><div class="row">
+<span class="box s">Docker</span><span class="box s">Kubernetes (kind → EKS)</span><span class="box s">Helm + Argo CD</span><span class="box s">Terraform</span><span class="box s">GitHub Actions + eval gate</span><span class="box s">OpenTelemetry → Prometheus, Tempo, Loki → Grafana</span><span class="box s">eval-runner</span><span class="box s">Gatling</span>
+</div></div>
+</div>
+
+<h3>How to measure and verify cost per request</h3>
+<p><b>Cost per request</b> = Σ over every LLM call (input tokens × input price + output tokens × output price) + embedding tokens × embedding price + reranker cost + sampled online-judge calls + infrastructure €/month ÷ requests/month.</p>
+<p>Count <i>every</i> call a request triggers: retries, agent steps, judge calls and guardrail models. These multiply silently.</p>
+<div class="scroll"><table>
+<thead><tr><th>Item (example request)</th><th>Amount</th><th>Example price</th><th>€</th></tr></thead>
+<tbody>
+<tr><td>LLM input (prompt + 4 chunks)</td><td>3,000 tokens</td><td>€2.50 per 1M</td><td>0.0075</td></tr>
+<tr><td>LLM output</td><td>400 tokens</td><td>€10 per 1M</td><td>0.0040</td></tr>
+<tr><td>Query embedding</td><td>20 tokens</td><td>€0.02 per 1M</td><td>≈ 0</td></tr>
+<tr><td>Reranker</td><td>20 pairs</td><td>flat</td><td>0.0010</td></tr>
+<tr><td>Infrastructure share</td><td>€600 per month ÷ 300k requests</td><td></td><td>0.0020</td></tr>
+<tr><td><b>Total</b></td><td></td><td></td><td><b>≈ 0.0145 (€14.50 per 1,000 requests)</b></td></tr>
+</tbody></table></div>
+<p class="small mut">Example prices only. Keep a price table in config, taken from your provider's current price list.</p>
+<ol class="steps">
+<li>After every LLM, embedding or rerank call, read the token usage from the response.</li>
+<li>Calculate € from the price table and put tokens and € on the OpenTelemetry span.</li>
+<li>Increment a Micrometer counter tagged with model, route and tenant (low-cardinality tags only).</li>
+<li>In Grafana, divide cost rate by request rate. Add panels per model and per route.</li>
+<li>Verify: replay 100 requests, then compare your € total with the provider's billing dashboard. They should agree within a few percent.</li>
+<li>Alert when € per request goes 30% over baseline: a sign of agent loops, retries or bloated context.</li>
+</ol>
+<button type="button" class="copy" data-copy="code1">Copy code</button>
+<pre id="code1">// After each LLM call (Spring AI): meter tokens and cost
+var usage = response.getMetadata().getUsage();
+double eur = prices.input(model) * usage.getPromptTokens()
+           + prices.output(model) * usage.getCompletionTokens();
+
+Span span = Span.current();
+span.setAttribute("gen_ai.request.model", model);
+span.setAttribute("gen_ai.usage.input_tokens", usage.getPromptTokens());
+span.setAttribute("gen_ai.usage.output_tokens", usage.getCompletionTokens());
+span.setAttribute("app.cost_eur", eur);
+
+meterRegistry.counter("llm.cost.eur", "model", model, "route", route, "tenant", tenant)
+             .increment(eur);
+
+# Grafana (PromQL): average € per /ask request over 5 minutes
+sum(rate(llm_cost_eur_total[5m]))
+  / sum(rate(http_server_requests_seconds_count{uri="/ask"}[5m]))</pre>
+<p class="small mut">Method names differ slightly between Spring AI versions; check the version you use. Metric names depend on whether you export through Micrometer/Prometheus or OTLP.</p>
+
+<h3>Latency budget (p95 target: 4 seconds end to end)</h3>
+<p>Give every stage a budget, set each stage's timeout just above its budget, and alert when a stage overspends. With streaming, <b>time to first token</b> (here about 1.5 s) matters more to users than total time.</p>
+<div class="lat" id="lat"></div>
+<p class="small mut">Example budget. Set yours from measurements in week 9 and your Gatling run in week 13.</p>
+
+<h3>How to evaluate it</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Layer</th><th>Metric</th><th>How</th><th>Example target</th></tr></thead>
+<tbody>
+<tr><td>Retrieval</td><td>Recall@5, MRR</td><td>Labelled questions with the correct source chunks</td><td>Recall@5 ≥ 0.85</td></tr>
+<tr><td>Answer</td><td>Faithfulness (grounded in context), relevance, citation accuracy</td><td>LLM-as-judge with a rubric, calibrated against 30 human labels</td><td>Faithfulness ≥ 0.9</td></tr>
+<tr><td>Safety</td><td>Refuses correctly on “no answer” and attack prompts</td><td>Red-team set of 30+ prompts in the eval suite</td><td>100% of the critical set</td></tr>
+<tr><td>Agent</td><td>Task success, tool-selection accuracy, argument correctness, steps per task, € per task</td><td>20+ scripted scenarios with the expected tool calls, replayed in CI</td><td>Success ≥ 90%, no write without approval</td></tr>
+<tr><td>Production</td><td>Thumbs up/down, escalation rate, p95 latency, € per request</td><td>OpenTelemetry + Grafana, weekly review</td><td>Within SLO and budget</td></tr>
+</tbody></table></div>
+<p class="small mut">Targets are illustrative starting points; set your own once you have a baseline.</p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="staff"><div class="in">
+<h2>Staff signals: become the go-to person</h2>
+<p>Staff level isn't “senior, but better at code”. It means your impact reaches <b>beyond your own team</b>: you set direction, reduce risk and make other engineers more effective. Hiring panels look for evidence of this in your stories.</p>
+<div class="two">
+<div>
+<h3>Leadership signals to collect</h3>
+<ul class="ck" id="staffck"></ul>
+</div>
+<div>
+<h3>How to become the go-to person</h3>
+<ul class="ck" id="goto"></ul>
+<h3>Reading list</h3>
+<ul>
+<li><i>Staff Engineer</i>, Will Larson (the four staff archetypes)</li>
+<li><i>The Staff Engineer's Path</i>, Tanya Reilly</li>
+<li><i>Designing Data-Intensive Applications</i>, Martin Kleppmann</li>
+<li><i>AI Engineering</i>, Chip Huyen</li>
+<li><i>Site Reliability Engineering</i> (Google; free online)</li>
+</ul>
+<p class="small mut">Titles are from memory; check the latest editions before buying.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+#qbasics{background:var(--ink);color:var(--bg)}
+#qbasics a{color:var(--y)}
+#qbasics .mut{color:light-dark(#b8c2cc,#566474)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.qc{border:1px solid light-dark(#33404c,#c9d1d9);border-radius:12px;padding:16px 18px}
+.qc h4{margin:0 0 6px;font-size:17px;color:var(--y)}
+.qc p{margin:0;font-size:15px}
+#qbasics table td,#qbasics table th{border-color:light-dark(#33404c,#c9d1d9)}
+#qbasics th{color:light-dark(#b8c2cc,#566474)}
+.big{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.3;max-width:34ch}
+</style>
+<section class="band" id="qbasics"><div class="in">
+<h2>Quantum computing for a beginner</h2>
+<p class="big">A quantum computer doesn't try every answer at once. It arranges waves of probability so that wrong answers cancel out and the right answer is reinforced, and then it measures.</p>
+
+<h3>1. Bits and qubits</h3>
+<p>A classical bit is 0 or 1. A <b>qubit</b> is described by two numbers called <b>amplitudes</b>: α for “0” and β for “1”. Written as α|0⟩ + β|1⟩. Amplitudes can be negative or even complex, and the rule is |α|² + |β|² = 1.</p>
+<p>When you <b>measure</b>, you get 0 with probability |α|² or 1 with probability |β|², and the qubit then <i>becomes</i> that value. You never see α and β directly. All you get from a measurement is 0 or 1.</p>
+<div class="qgrid">
+<div class="qc"><h4>Superposition</h4><p>A qubit can have non-zero amplitude for both 0 and 1. With n qubits you have 2ⁿ amplitudes at once: 50 qubits hold about 10¹⁵ amplitudes. But measuring gives you only n bits back.</p></div>
+<div class="qc"><h4>Interference</h4><p>Because amplitudes can be negative, they can <b>cancel</b> (+0.5 and −0.5 make 0) or <b>add up</b>. Every quantum algorithm is a choreography of interference. This is the real source of speed-up.</p></div>
+<div class="qc"><h4>Entanglement</h4><p>Qubits whose outcomes are correlated more strongly than any classical system allows. Measuring one tells you about the other instantly, but it can't send a message faster than light.</p></div>
+<div class="qc"><h4>Gates and circuits</h4><p>Gates are operations that rotate amplitudes: X (flip), H (Hadamard: makes an equal superposition), Z (flips the sign of |1⟩), CNOT (flips one qubit depending on another). A program is a circuit of gates, followed by measurement.</p></div>
+</div>
+
+<h3>2. What quantum computers are good for, and not good for</h3>
+<div class="two">
+<div><p><b>Good at (some proven, some hoped):</b></p><ul>
+<li><b>Simulating molecules and materials</b>: nature is quantum, so it's natural to simulate (catalysts, batteries, drugs). This is the most likely first useful application.</li>
+<li><b>Factoring and discrete logarithms</b> (Shor): exponential speed-up, which breaks RSA and elliptic-curve cryptography once large error-corrected machines exist.</li>
+<li><b>Unstructured search</b> (Grover): a quadratic speed-up, √N instead of N.</li>
+<li><b>Some sampling and optimisation problems</b>: promising, but a practical advantage is still unproven.</li>
+</ul></div>
+<div><p><b>Not good at:</b></p><ul>
+<li>Running web servers, databases or everyday programs faster.</li>
+<li>Problems with huge inputs: loading big data into qubits is a bottleneck.</li>
+<li>Anything where you need to read out all 2ⁿ amplitudes, because measurement gives you only n bits.</li>
+</ul>
+<p>Today's machines are <b>noisy</b> (the “NISQ” era): qubits lose their state (decoherence) and gates make errors. The big goal is <b>fault tolerance</b>: many noisy physical qubits encoding one reliable logical qubit through error correction.</p></div>
+</div>
+
+<h3>3. Grover's algorithm, step by step (your thesis)</h3>
+<p><b>Problem:</b> among N possibilities, exactly one is “marked”, and the only way to check is to ask a black box (the <b>oracle</b>) “is this the one?”. Classically you need about N/2 checks on average. Grover needs about <b>(π/4)·√N</b>. For N = 1,000,000: about 500,000 classical checks against about 785 Grover steps.</p>
+<ol>
+<li><b>Start in equal superposition.</b> Hadamard gates on all qubits give every item the same amplitude, 1/√N.</li>
+<li><b>Oracle: flip the sign</b> of the marked item's amplitude. Its probability doesn't change yet, but it's now “upside down”.</li>
+<li><b>Diffusion: reflect every amplitude around the average.</b> The average dropped slightly because of the negative one, so the marked item jumps up and all others shrink a little.</li>
+<li><b>Repeat steps 2–3</b> about (π/4)√N times, then measure. You get the marked item with high probability.</li>
+</ol>
+<p><b>Geometric picture:</b> each Grover step <i>rotates</i> the state by a fixed angle 2θ (where sin θ = 1/√N) toward the marked item. Too many steps rotate past it, and the probability falls again. It's periodic, which is why you stop at the optimal count.</p>
+<p><b>Why it matters:</b> Grover is <i>provably optimal</i>. No quantum algorithm can search an unstructured space faster than about √N (Bennett, Bernstein, Brassard and Vazirani, 1997). The general version, <b>amplitude amplification</b>, speeds up many algorithms quadratically. In practice the “database” is not stored data. It's the solution space of a function you can compute in a circuit, such as checking whether a candidate key decrypts a message or whether an assignment satisfies a SAT formula.</p>
+<p><b>Real-world implication:</b> Grover means a 128-bit symmetric key offers only about 64-bit security against a quantum attacker in theory, which is why AES-256 is recommended for long-term secrecy. Shor is the bigger threat: it breaks RSA and ECC, hence <b>post-quantum cryptography</b> (ML-KEM, ML-DSA, now available in recent JDKs).</p>
+
+<h3>4. The optical approach: Grover with light</h3>
+<p>Light is a natural carrier of quantum information. A photon's <b>polarisation</b> (horizontal = 0, vertical = 1) or <b>which path</b> it takes (dual-rail encoding) can be a qubit. Optical elements act as gates:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Optical element</th><th>Acts like</th><th>In Grover</th></tr></thead>
+<tbody>
+<tr><td>50:50 beam splitter</td><td>Hadamard-like gate: creates superposition of two paths</td><td>Prepares the equal superposition</td></tr>
+<tr><td>Phase shifter / wave plate</td><td>Phase or rotation gate</td><td>The oracle: a π phase on the marked path flips its sign</td></tr>
+<tr><td>Interferometer (beam splitters + mirrors)</td><td>Interference between paths</td><td>The diffusion step, which makes the marked path bright and the others dark</td></tr>
+<tr><td>Single-photon detector</td><td>Measurement</td><td>Reads out which path (item) the photon took</td></tr>
+</tbody></table></div>
+<p>A well-known paper with the same title, Kwiat, Mitchell, Schwindt and White, <i>“Grover's search algorithm: an optical approach”</i> (Journal of Modern Optics, 2000), ran Grover for N = 4 in an interferometer. The key physics lesson from such experiments: if one photon has N separate paths, the hardware grows <b>linearly with N</b>, so you lose the exponential compactness of qubits. It shows the interference principle perfectly but doesn't scale. Scalable photonic computing needs <b>several photons that interact</b>, which linear optics can only do probabilistically, with measurement and feed-forward (the KLM scheme, 2001). Modern companies use measurement-based and fusion-based designs for this. Share your thesis PDF and this section can be matched to your exact setup.</p>
+<p class="small mut">Paper citations here are from memory, so check them before quoting.</p>
+<div class="two">
+<div><p><b>Why photons are attractive</b></p><ul><li>Little interaction with the environment, so they stay coherent for long.</li><li>Chips can largely run at room temperature (detectors are often cooled).</li><li>Light already travels through fibre: natural for quantum networks and quantum key distribution.</li><li>Made with existing semiconductor and photonics factories.</li></ul></div>
+<div><p><b>Why it is hard</b></p><ul><li><b>Photon loss</b>: every lost photon is an error.</li><li>Photons don't naturally interact, so two-qubit gates are probabilistic.</li><li>You need near-perfect single-photon sources and detectors.</li><li>Error correction needs huge numbers of photons and fast switching.</li></ul></div>
+</div>
+
+<h3>5. Hardware types</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>Strength</th><th>Challenge</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Superconducting circuits</td><td>Fast gates, mature fabrication</td><td>Needs about 10 millikelvin; short coherence; wiring</td><td>IBM, Google, IQM</td></tr>
+<tr><td>Trapped ions</td><td>Very high gate fidelity, all-to-all connections</td><td>Slower gates, scaling traps</td><td>Quantinuum, IonQ, AQT, eleQtron</td></tr>
+<tr><td>Neutral atoms</td><td>Hundreds to thousands of atoms in laser tweezers</td><td>Gate speed, atom loss</td><td>Pasqal, planqc, QuEra</td></tr>
+<tr><td>Photonic</td><td>Room-temperature chips, networking, existing fabs</td><td>Loss, probabilistic gates</td><td>PsiQuantum, Xanadu, Quandela, QuiX, Q.ANT</td></tr>
+<tr><td>Spins / diamond defects</td><td>Tiny, compatible with silicon; great sensors</td><td>Uniformity, control at scale</td><td>Quantum Motion, Quantum Brilliance, NVision (sensing)</td></tr>
+</tbody></table></div>
+
+<h3>6. What researchers are trying to prove right now</h3>
+<ul>
+<li><b>Quantum advantage:</b> showing a quantum device does <i>some</i> task faster than any classical computer. Examples: Google's random circuit sampling (2019) and photonic boson sampling by USTC's Jiuzhang (2020) and Xanadu's Borealis (2022). Classical algorithm researchers keep pushing back on these claims, and the debate is part of the science.</li>
+<li><b>Error correction that works:</b> showing that adding more physical qubits <i>lowers</i> the logical error rate (“below threshold”). Google reported this with its Willow chip in 2024, and Quantinuum, Microsoft and others reported logical-qubit results.</li>
+<li><b>Useful advantage:</b> finding a real-world chemistry, materials or optimisation problem where a quantum computer beats the best classical method. This hasn't been convincingly shown yet.</li>
+<li><b>Roadmaps to fault tolerance</b> around 2029–2030 from several companies. Treat the dates as targets, not facts.</li>
+</ul>
+<p class="small mut">Status as of mid-2026. This field moves fast, so check the latest results.</p>
+</div></section>
+
+<style>
+#grover .gwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){#grover .gwrap{grid-template-columns:minmax(0,1fr)}}
+.gpanel{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.gbars{display:flex;height:240px;gap:2px;position:relative}
+.gb{flex:1;display:flex;flex-direction:column}
+.gb .u{flex:1;display:flex;align-items:flex-end;border-bottom:1px solid var(--mut)}
+.gb .d{flex:1;display:flex;align-items:flex-start}
+.gb i{display:block;width:100%;background:var(--q);border-radius:2px}
+.gb.m i{background:var(--y);outline:1px solid #101418}
+.gctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.gstat{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:12px;font-size:15px}
+.gstat b{font-size:22px}
+.glog{min-height:3.2em;margin-top:8px;font-size:15px}
+</style>
+<section class="band" id="grover"><div class="in">
+<h2>Grover simulator: watch the marked item grow</h2>
+<div class="gwrap">
+<div class="gpanel">
+<div class="gbars" id="gbars" aria-label="Amplitudes: bars above the line are positive, below are negative"></div>
+<div class="gstat"><span>Marked item: <b id="gm">–</b></span><span>Probability of finding it: <b id="gp">–</b></span><span>Grover steps: <b id="gk">0</b> <span class="mut">(optimal: <span id="go">1</span>)</span></span></div>
+<p class="glog" id="glog"></p>
+<div class="gctl">
+<label for="gn" class="small">Items N</label>
+<select id="gn"><option>4</option><option selected>8</option><option>16</option><option>32</option><option>64</option></select>
+<button type="button" id="gh">1. Superposition</button>
+<button type="button" id="gor">2. Oracle</button>
+<button type="button" id="gdi">3. Diffusion</button>
+<button type="button" id="gst">Full step</button>
+<button type="button" id="gre">Reset</button>
+</div>
+</div>
+<div>
+<p><b>Try this:</b> pick N = 8. Press Superposition, then Oracle (the yellow bar flips below the line), then Diffusion (it jumps up, others shrink). Repeat “Full step” until the optimal count, then go one or two steps further and watch the probability fall again.</p>
+<p>With N = 4, a single step gives exactly 100%. That's the case optical experiments demonstrate.</p>
+<p class="small mut">Bars show amplitudes; probability is amplitude squared. The marked item is chosen at random on reset.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="qcheck" style="background:var(--card)"><div class="in">
+<h2>Quantum checklist: algorithms and skills</h2>
+<p>For each algorithm, aim to (1) say in one sentence what problem it solves, (2) draw the circuit, (3) explain where interference does the work, and (4) run it in Qiskit or a photonic simulator.</p>
+<ul class="ck" id="qalist"></ul>
+<h3>Tools</h3>
+<ul class="ck" id="qtools"></ul>
+</div></section>
+
+<section class="band" id="april"><div class="in">
+<h2>April onward: turn the work into offers</h2>
+<div class="two">
+<div>
+<h3>Java &amp; AI platform (main path)</h3>
+<ul>
+<li>Apply to 20–30 roles: senior or staff backend, AI platform engineer, ML platform engineer.</li>
+<li>Target: <b>€88–95k</b> for senior at strong product companies; <b>€100k+</b> for staff or big tech. Don't state your current €71k first; give your target.</li>
+<li>Lead with your capstone, cost-per-request dashboard and eval gate. Few candidates can show all three.</li>
+<li>Optional later: iSAQB CPSA-Advanced (builds on your CPSA-F and carries weight in Germany), or AWS Solutions Architect Professional.</li>
+</ul>
+</div>
+<div>
+<h3>Quantum (parallel test)</h3>
+<ul>
+<li>Photonic first: Q.ANT, Quandela, QuiX Quantum, ORCA, Xanadu, PsiQuantum, Pixel Photonics.</li>
+<li>Others: IQM, planqc, IBM (Ehningen), HQS, Kipu Quantum, DLR Quantum Computing Initiative, Fraunhofer, consultancies with quantum teams.</li>
+<li>Apply as a <b>quantum software / platform engineer</b>: your Java, cloud and API skills plus your Grover portfolio.</li>
+<li>Floor: about €80k unless the equity is compelling.</li>
+</ul>
+</div>
+</div>
+<p class="small mut">Salary figures and company lists are estimates as of mid-2026; check current openings and pay bands.</p>
+</div></section>
+
+<section class="band" id="backup" style="background:var(--card)"><div class="in">
+<h2>Backup and move your progress</h2>
+<p>Ticks, ratings and notes are stored only in this browser. To move them, copy the backup code here and paste it on your other device.</p>
+<div class="tools"><button type="button" id="bcopy">Copy backup code</button><button type="button" id="bload">Load pasted code</button><button type="button" id="breset">Clear all progress</button></div>
+<label for="bin" class="small mut">Paste a backup code here, then press Load</label>
+<textarea id="bin" rows="4"></textarea>
+<p id="bmsg" class="small" role="status"></p>
+</div></section>
+
+<script>
+{
+const K='career-sprint-v1';
+let S={c:{},n:{},r:{}};
+try{const raw=localStorage.getItem(K);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S));}catch(e){}}
+
+const W=[
+{a:"Baseline and set-up (holiday week, light)",q:"Bits, qubits and the maths you need",
+A:["S|Rate yourself on every checklist under “Java &amp; AI checklists” using the self-rating menus. This is your baseline.",
+"L|Write a brag document: 10 achievements with numbers (requests/day, requests per second, latency, cost, users, incidents avoided).",
+"B|Create the capstone repo: Java 25 (LTS), current Spring Boot, multi-module build, README with goals, an <code>adr/</code> folder with a template.",
+"S|Read DDIA chapter 1 (reliability, scalability, maintainability). Write down 3 examples from your own systems.",
+"L|Book a talk with your manager: what does the next level look like, and what should I show by June?"],
+Q:["Refresh complex numbers, vectors, matrices, matrix × vector and the tensor product.",
+"Read “Quantum for a beginner” on this page end to end.",
+"Write half a page in your own words: bit vs qubit, superposition, measurement."]},
+{a:"Data models, storage engines, local stack",q:"Gates and circuits",
+A:["S|DDIA ch. 2–3: relational vs document vs graph, B-tree vs LSM-tree, secondary indexes, OLTP vs OLAP, column storage.",
+"B|Docker Compose: Postgres with pgvector, Kafka (KRaft mode), Redis and the Grafana LGTM all-in-one image (Loki, Grafana, Tempo, Mimir).",
+"B|Testcontainers integration tests for Postgres, Kafka and Redis.",
+"B|ADR-001: Postgres + pgvector vs a dedicated vector database (and when you'd switch)."],
+Q:["Gates X, Z, H, S, T and CNOT; the Bloch sphere picture of one qubit.",
+"Install Qiskit; build and simulate 1- and 2-qubit circuits; look at measurement histograms.",
+"IBM Quantum Learning: “Basics of quantum information”, first two lessons."]},
+{a:"Replication, partitioning, transactions",q:"Entanglement",
+A:["S|DDIA ch. 5–7: leaders and followers, quorums, replication-lag anomalies, partitioning and hot keys, isolation levels, lost updates, write skew.",
+"B|doc-ingest-service: upload a document, store metadata, write a transactional outbox row, publish “DocumentUploaded” to Kafka.",
+"S|One-page note: which isolation level each of your work services uses, and whether that's correct.",
+"L|At work: write a short design doc for a real upcoming change (problem, options, trade-offs, decision)."],
+Q:["Bell states; why entanglement can't send messages faster than light.",
+"Implement quantum teleportation and superdense coding in Qiskit."]},
+{a:"Event-driven architecture in depth",q:"First speed-ups: Deutsch–Jozsa and Bernstein–Vazirani",
+A:["S|Kafka internals: partitions and keys, ordering, consumer groups and cooperative rebalancing, offsets, acks, min.insync.replicas, idempotent producer, transactions and their limits.",
+"S|Patterns: outbox, inbox/idempotent consumer, saga (choreography vs orchestration), CQRS, event sourcing (and when not to), schema evolution with a registry.",
+"B|embedding-worker: consumes document events, idempotent by (docId, version), retry topics, dead-letter topic, poison-message handling.",
+"M|Show consumer lag in Grafana; replay a topic from offset 0 and prove that nothing is duplicated."],
+Q:["Understand phase kickback and interference, the core trick behind every quantum algorithm.",
+"Implement both algorithms; explain why one quantum query beats many classical ones."]},
+{a:"Embeddings and vector search",q:"Grover I: the idea and the maths",
+A:["S|Embeddings: dimensions, normalisation, cosine vs dot product, multilingual models (German and English), model versioning and re-embedding.",
+"S|Chunking: fixed-size vs structure-aware vs semantic, overlap, chunk metadata (source, section, tenant, version, language).",
+"S|pgvector indexes: HNSW vs IVFFlat, parameters m, ef_construction, ef_search; recall vs latency; filtered-search pitfalls.",
+"B|retrieval-service: hybrid search (Postgres full-text + vector, reciprocal rank fusion) plus a reranker.",
+"M|Build a 50-question labelled set; measure recall@5 and MRR for 3 chunking strategies."],
+Q:["Oracle (sign flip), diffusion (inversion about the mean), the rotation picture, optimal steps ≈ (π/4)√N.",
+"Work through N = 4 by hand on paper (one step gives 100%), then check it in the Grover simulator on this page."]},
+{a:"Caching and consistency",q:"Grover II: real oracles, real hardware",
+A:["S|Cache patterns: cache-aside, read/write-through, write-behind, refresh-ahead; TTL with jitter; stampede protection; event-driven invalidation.",
+"S|Consistency models: linearizable, sequential, causal, read-your-writes, eventual; CAP and PACELC.",
+"B|Redis: embedding cache, retrieval cache, semantic answer cache with a similarity threshold; evict by docId when a document changes.",
+"M|Measure hit rate, latency saved and € saved per 1,000 requests.",
+"L|Present one trade-off ADR to your team (15 minutes)."],
+Q:["Build an oracle for a tiny SAT problem; try 2 marked items; see what too many steps does.",
+"Run 2–3-qubit Grover on IBM's free hardware; compare noisy results with the simulator and explain the difference."]},
+{a:"LLM gateway and prompt design",q:"Photonic quantum computing (your thesis world)",
+A:["S|Spring AI ChatClient (or LangChain4j): provider abstraction, structured JSON output, streaming, tool calling, advisors.",
+"S|Prompt design: role, task, constraints, context with citation ids, output schema, examples; “answer only from context, otherwise say you don't know”.",
+"B|Resilience: per-call timeouts, retries with backoff, circuit breaker (Resilience4j), fallback model, per-tenant rate limits.",
+"B|Model router (small model for classification, large for answers); prompts versioned in git; log model and prompt version on every call.",
+"B|/ask endpoint: RAG answer with citations, streamed over server-sent events."],
+Q:["Photon qubits: polarisation, dual-rail path, time-bin encodings.",
+"Beam splitters, phase shifters, wave plates, polarising beam splitters; the Hong–Ou–Mandel effect; why two-photon gates are probabilistic (KLM).",
+"Re-read your thesis and write a one-page summary in today's language."]},
+{a:"Evaluation",q:"Grover in linear optics",
+A:["S|Retrieval metrics (recall@k, MRR, nDCG) vs answer metrics (faithfulness, relevance, citation accuracy, correct refusals).",
+"B|Golden dataset of 100–200 questions with expected sources, including “no answer” and adversarial cases.",
+"B|LLM-as-judge with a written rubric; calibrate against 30 human labels; check for length and position bias.",
+"B|eval-runner in CI: fail the build when a metric drops more than a set amount vs the main branch.",
+"L|Propose an evaluation standard for your AI team at work (one page)."],
+Q:["Install Perceval (Quandela's open-source photonic framework) and build 2-qubit Grover with dual-rail encoding.",
+"Compare with your Qiskit version: number of components, success probability, effect of photon loss."]},
+{a:"Observability, cost per request, latency budget",q:"Quantum Fourier transform and phase estimation",
+A:["S|OpenTelemetry: Java agent plus manual spans for retrieve, rerank, LLM and guardrails; GenAI semantic conventions; head vs tail sampling.",
+"B|Metrics per stage: rate, errors, p50/p95/p99, tokens per request, cache hit rate, € per request; exemplars linking metrics to traces.",
+"B|Grafana: dashboards for latency per stage and € per request by model and route; SLOs with error-budget burn-rate alerts.",
+"M|Verify the cost metric against the provider's billing for 100 replayed requests (see Capstone section)."],
+Q:["QFT as a change of basis; phase estimation as the engine of Shor's algorithm.",
+"Implement a 3-qubit QFT and phase estimation in Qiskit."]},
+{a:"Guardrails and security",q:"Shor's algorithm and post-quantum cryptography",
+A:["S|OWASP Top 10 for LLM applications: prompt injection (direct and through documents), sensitive data leaks, excessive agency, insecure output handling.",
+"B|Input guardrails: PII redaction (names, addresses, IBAN), injection detection, topic and size limits.",
+"B|Output guardrails: schema validation, grounding check, PII scan; on failure retry, fall back or refuse.",
+"B|Tenant isolation enforced server-side in retrieval; audit log; GDPR notes (retention, data location, no training on customer data).",
+"M|Red-team with 30 attack prompts and add them to the eval set.",
+"L|Mentor one colleague: pair on a design or leave teaching-style review comments."],
+Q:["Shor at concept level: factoring → period finding → phase estimation. Why RSA and ECC are at risk; why Grover only halves symmetric key strength.",
+"Java bridge: small demo using ML-KEM / ML-DSA from a recent JDK; read about “harvest now, decrypt later”."]},
+{a:"Agents and MCP",q:"Noise and error correction",
+A:["S|Agent loop design: plan → tool call → observe → stop; step limits, timeouts, budget caps.",
+"B|parcel-tools MCP server (Spring AI MCP): track_parcel, find_depot, create_ticket with clear schemas and descriptions; auth per tool.",
+"B|Safety: separate read and write tools, human approval for writes, idempotency keys on actions, trace every tool call as a span.",
+"M|Agent evaluation: 20 scripted scenarios with expected tool calls; measure success rate, tool accuracy, steps and € per task in CI."],
+Q:["Decoherence (T1, T2), gate and readout errors; what NISQ means.",
+"Bit-flip and phase-flip codes, the surface-code idea, logical vs physical qubits, “below threshold”.",
+"Fill the hardware comparison table in your own words."]},
+{a:"Kubernetes at staff level",q:"Variational algorithms: VQE and QAOA",
+A:["B|Deploy everything to kind or k3d, then to EKS: Deployments, Services, Gateway API or Ingress, ConfigMaps, Secrets.",
+"S|JVM on Kubernetes: startup/readiness/liveness probes, graceful shutdown, requests vs limits, CPU throttling, MaxRAMPercentage, QoS classes.",
+"B|Scaling and safety: HPA on custom metrics, KEDA on Kafka lag, PodDisruptionBudgets, topology spread, NetworkPolicies.",
+"B|Helm chart and GitOps with Argo CD; RBAC; EKS Pod Identity or IRSA for AWS access.",
+"L|Lead or write a blameless postmortem or operational review at work, with owners for every action."],
+Q:["Hybrid quantum–classical loop: ansatz, optimiser, barren plateaus.",
+"Run VQE for the H₂ ground-state energy and QAOA for a 4-node Max-Cut in Qiskit."]},
+{a:"AWS depth, DevOps, load test",q:"Boson sampling, quantum advantage, QKD",
+A:["B|Terraform: VPC, EKS, RDS Postgres with pgvector, ElastiCache, Kafka (MSK or on Kubernetes), Secrets Manager; remote state with locking; Bedrock as an optional model provider.",
+"B|GitHub Actions: build, tests, eval gate, image scan (Trivy), SBOM, image signing, deploy via Argo CD.",
+"M|Gatling: ramp to 200 req/s on retrieval and 20 req/s on /ask; record p95 per stage and € per request; fix one bottleneck and re-run.",
+"M|Cost hygiene: tag everything, set a €30 budget alarm, tear the cloud stack down after each session."],
+Q:["Boson sampling: why photons naturally do something hard to simulate classically, and the debate around advantage claims.",
+"BB84 quantum key distribution, the most mature optical quantum technology.",
+"Start the portfolio README: “Grover's search: gate-based vs photonic”."]},
+{a:"Package it as a staff-level story",q:"Finish and publish",
+A:["B|Capstone architecture doc in arc42 (you know it from CPSA-F): context, building blocks, runtime and deployment views, ADRs, quality scenarios, risks.",
+"L|Write a blog or LinkedIn post: “Measuring € per request and latency budgets in a Java RAG platform”.",
+"L|Give a 15-minute demo talk at work or a Java/AI meetup.",
+"S|Update CV and LinkedIn; prepare 6 STAR stories: scale, incident, trade-off, influence, mentoring, AI delivery.",
+"S|Two mock system-design interviews: “RAG platform for 10M documents” and “parcel tracking event pipeline”."],
+Q:["Publish the portfolio repo: notebooks, write-up, plots; link it from your CV.",
+"Write a one-page “quantum story” for interviews: thesis → portfolio → software engineering strengths.",
+"Shortlist 10 quantum companies (photonic first) and 20 Java/AI companies for April."]}
+];
+
+const C=[
+{k:"k8s",t:"Kubernetes at staff level",d:"Goal: design, run and debug production workloads and explain why every setting exists.",i:[
+"Control plane: API server, etcd, scheduler, controllers; the reconciliation loop and desired state.",
+"Pod lifecycle, init and native sidecar containers, graceful shutdown (preStop, SIGTERM, grace period) for Spring Boot.",
+"Probe design: startup vs readiness vs liveness, and why liveness must not check dependencies.",
+"Resources: requests vs limits, CPU throttling, OOMKilled, JVM container settings, QoS classes.",
+"Scheduling: affinity and anti-affinity, taints and tolerations, topology spread, PodDisruptionBudgets, priority classes.",
+"Scaling: HPA (and its formula), VPA, KEDA, Cluster Autoscaler or Karpenter; scale-to-zero trade-offs.",
+"Networking: Service types, cluster DNS, Ingress vs Gateway API, NetworkPolicies, CNI basics, when a service mesh is worth it.",
+"Config and secrets: ConfigMaps, Secrets, External Secrets / CSI driver, rotation.",
+"Security: RBAC, ServiceAccounts, Pod Security Standards, Pod Identity / IRSA, image provenance.",
+"Rollouts: rolling, blue/green, canary (Argo Rollouts), fast rollback.",
+"Operations: describe/events/logs/exec, ephemeral debug containers, cluster upgrades, multi-tenant patterns.",
+"Packaging and GitOps: Helm vs Kustomize, Argo CD or Flux, drift detection."]},
+{k:"devops",t:"DevOps and platform engineering",d:"Goal: make delivery fast and safe for many teams, not just your own.",i:[
+"CI/CD design: trunk-based development, build once and promote the same artefact.",
+"Infrastructure as code: Terraform state, modules, plan review, drift, policy as code (OPA/Conftest).",
+"Supply-chain security: SBOM, image scanning, signing (cosign), automated dependency updates (Renovate).",
+"DORA metrics: deployment frequency, lead time, change failure rate, time to restore.",
+"SRE: SLIs, SLOs, error budgets, burn-rate alerts, reducing toil.",
+"Incidents: on-call, runbooks, blameless postmortems with tracked actions.",
+"Observability: logs, metrics, traces, profiling; OpenTelemetry Collector pipelines; head vs tail sampling.",
+"Release safety: feature flags, canary analysis, automatic rollback.",
+"FinOps: tagging, unit economics (€ per request or tenant), right-sizing, spot capacity.",
+"Platform engineering: golden paths, service templates, internal developer portals (Backstage)."]},
+{k:"ddia",t:"Data-intensive applications",d:"Goal: predict how data systems behave under load and failure, before production shows you.",i:[
+"Load parameters and percentiles; why p99 and tail-latency amplification matter more than averages.",
+"Data models: relational, document, graph; schema-on-read vs schema-on-write.",
+"Storage engines: B-tree vs LSM-tree, write amplification; index types (secondary, covering, partial, GIN).",
+"Encoding and evolution: JSON vs Avro/Protobuf; backward and forward compatibility.",
+"Replication: single-leader, multi-leader, leaderless; replication-lag anomalies; dangers of failover.",
+"Partitioning: range vs hash, hot spots, rebalancing, secondary indexes across partitions.",
+"Transactions: isolation levels, lost updates, write skew, phantoms; optimistic vs pessimistic locking in JPA.",
+"Distributed-systems trouble: unreliable networks and clocks, timeouts, leases, fencing tokens.",
+"Consensus at concept level: linearizability, Raft (used by etcd and Kafka KRaft).",
+"Batch and stream processing: windows, stream joins, exactly-once, backfills.",
+"Postgres in depth: EXPLAIN ANALYZE, vacuum, connection pooling (HikariCP, PgBouncer), partitioned tables."]},
+{k:"eda",t:"Event-driven architecture",d:"Goal: you already use it; now you can explain every guarantee, failure mode and pattern choice.",i:[
+"Events vs commands vs queries; event notification vs event-carried state transfer vs event sourcing.",
+"Kafka: partitions, keys and ordering, consumer groups, cooperative rebalancing, offset commits.",
+"Delivery semantics: at-most-, at-least-, exactly-once; why end-to-end correctness needs idempotent consumers.",
+"Outbox (Debezium or polling) and inbox patterns; the dual-write problem.",
+"Sagas: choreography vs orchestration, compensations, timeouts.",
+"Error handling: retry topics, backoff, dead-letter topics, poison messages, replay tooling.",
+"Schema governance: registry, compatibility modes, versioning, event catalogue (AsyncAPI).",
+"Ordering and concurrency: per-key ordering, out-of-order events, version numbers.",
+"Back-pressure: consumer lag monitoring, scaling consumers up to the partition count, KEDA.",
+"Domain modelling: event storming, bounded contexts (DDD).",
+"Testing: Testcontainers, contract tests for event schemas."]},
+{k:"cache",t:"Caching and consistency",d:"Goal: choose where and how to cache and say exactly how stale data may get.",i:[
+"Cache layers: client, CDN, gateway, in-process (Caffeine), distributed (Redis), database buffer.",
+"Patterns: cache-aside, read-through, write-through, write-behind, refresh-ahead.",
+"Invalidation: TTL, explicit eviction, event-driven invalidation, versioned keys.",
+"Failure modes: stampede, hot keys, penetration (cache misses for missing keys), avalanche (TTL jitter).",
+"Redis: data structures, eviction policies, persistence, cluster hash slots, distributed lock caveats.",
+"Consistency models, CAP and PACELC; read-your-writes after a user command.",
+"Measuring: hit ratio, latency saved, staleness window, memory cost.",
+"AI-specific: embedding cache, semantic answer cache, provider prompt-prefix caching."]},
+{k:"aws",t:"AWS depth",d:"How to assess depth. L1: can use it. L2: builds it with IaC. L3: explains limits, failure modes and pricing. L4: designs multi-account or multi-region and defends cost vs reliability. Aim for L3 on everything below and L4 on three or four. Self-test for each service: what breaks first at 10× load, what does it cost per month, and how do we recover if an availability zone fails?",i:[
+"IAM: policy evaluation logic, roles, permission boundaries, SCPs, workload identity.",
+"VPC: subnets, routing, NAT gateway costs, VPC endpoints / PrivateLink, security groups vs NACLs.",
+"Compute choice: EKS vs ECS vs Lambda; Graviton; spot.",
+"Data: RDS/Aurora (failover, replicas, pgvector), DynamoDB (keys, capacity modes, GSIs), S3 (storage classes, lifecycle).",
+"Messaging: MSK vs SQS vs SNS vs EventBridge vs Kinesis, and when to use which.",
+"Resilience: multi-AZ vs multi-region, RTO/RPO, backups; the six Well-Architected pillars.",
+"Observability: CloudWatch vs OpenTelemetry with managed Prometheus/Grafana; X-Ray.",
+"AI services: Bedrock (models, Knowledge Bases, Guardrails, Agents) vs self-hosting; OpenSearch vector search.",
+"Cost: Cost Explorer, tagging, Savings Plans, data transfer (the hidden cost)."]},
+{k:"arch",t:"Architecture (building on your CPSA-F)",d:"Goal: turn architecture knowledge into decisions others follow.",i:[
+"Quality attributes (ISO 25010) and quality scenarios: stimulus, response, measure.",
+"arc42 documentation and C4 diagrams.",
+"ADRs and architecture fitness functions (e.g. ArchUnit tests).",
+"Modular monolith vs microservices; strategic DDD (bounded contexts, context maps).",
+"API design: resource modelling, versioning, idempotency keys, pagination; REST vs gRPC vs async.",
+"Resilience patterns: timeouts, retries, circuit breakers, bulkheads, load shedding."]},
+{k:"emb",t:"AI: embeddings and vector databases",d:"Goal: retrieval quality you can measure and keep stable as documents and models change.",i:[
+"Choose the embedding model by testing on your own language and domain, not leaderboards; check dimensions, cost, data residency.",
+"Chunking strategy and rich metadata (source, section, tenant, version, date, language).",
+"Table design: chunks(id, doc_id, tenant_id, content, embedding, model_version, created_at).",
+"HNSW parameters and the filtered-search trap (filtering after ANN loses recall); partial indexes or partitions per tenant.",
+"Hybrid search plus reranking; near-duplicate removal.",
+"Re-embedding plan for a model change: new column, backfill, switch, drop the old one."],
+w:["Stale chunks after a document update","Mixing model versions in one index","Assuming recall instead of measuring it"],
+m:"Model documents and chunks as separate tables, version every embedding, and treat retrieval as a service with its own eval set."},
+{k:"prompt",t:"AI: prompt design",d:"Goal: prompts are versioned, tested code.",i:[
+"Templates in version control with ids, explicit variables and a changelog.",
+"Structure: role, task, constraints, context with citation ids, output schema, examples.",
+"Grounding: answer only from the context; say “I don't know” otherwise.",
+"Context budget: max tokens per chunk and in total; ordering of chunks.",
+"Structured output validated against a schema, with a retry on parse failure."],
+w:["Prompt edits shipped without running the eval set","Hidden prompt drift between environments"],
+m:"Store each prompt as a versioned resource; log prompt id and version with every request so evals and incidents can be traced back."},
+{k:"eval",t:"AI: evaluation",d:"Goal: no prompt, model or retrieval change ships without numbers.",i:[
+"Separate eval sets per use case; retrieval and generation measured separately.",
+"LLM-as-judge with a rubric, calibrated against human labels; weekly human spot checks.",
+"Online signals (feedback, escalations) fed back into the dataset.",
+"Regression gate in CI; side-by-side comparison of model or prompt variants.",
+"Agent evaluation: task success, tool accuracy, steps and € per task."],
+w:["Overfitting to the eval set","Judge drift when the judge model changes","Measuring only happy paths"],
+m:"Treat eval results like test results: stored per commit, trended in Grafana, and blocking on regression."},
+{k:"guard",t:"AI: guardrails",d:"Goal: defence in depth around every model and tool call.",i:[
+"Input: PII redaction, prompt-injection detection, topic and size limits.",
+"Retrieved content treated as untrusted (indirect injection).",
+"Output: schema validation, grounding check, PII scan, content policy.",
+"Tools: least privilege, approval for writes, allow-listed actions.",
+"Tenant isolation enforced in code, not in the prompt; audit logging; GDPR."],
+w:["Relying on the system prompt for security","Guardrails that add a full second of latency"],
+m:"Implement guardrails as a chain of small components (Spring AI advisors or filters), each with its own metrics and eval cases."},
+{k:"cost",t:"AI: cost per request and latency budget",d:"Goal: you can state the € and milliseconds of every request and every stage.",i:[
+"Meter tokens and € for every LLM, embedding, rerank and judge call, including retries.",
+"Counters tagged by model, route and tenant; € per request panel in Grafana.",
+"Verify against provider billing regularly.",
+"End-to-end latency SLO split into per-stage budgets; per-stage timeouts.",
+"Time to first token vs total time; streaming; parallel retrieval.",
+"Track p95 and p99, not averages; watch JVM warm-up and cold starts."],
+w:["Agent loops and retries multiplying cost","Long contexts growing silently","Model provider far from your region"],
+m:"See the Capstone section for the formula, code and an example budget."},
+{k:"agent",t:"AI: MCP and agents",d:"Goal: agents that are useful, bounded and measurable.",i:[
+"Tool design: small, clearly named, precise schemas and descriptions; idempotent actions.",
+"Authentication and authorisation per tool; read vs write separation.",
+"Loop limits: max steps, timeouts, € budget per task; human approval for side effects.",
+"Every tool call traced as a span with inputs and outputs (redacted).",
+"Trajectory evaluation with recorded scenarios replayed in CI."],
+w:["Indirect prompt injection through tool results","Excessive agency (tools that can do too much)"],
+m:"Expose tools through an MCP server; keep the agent loop in your service so you control limits, logging and approval."}
+];
+
+const ST=[
+"Write design docs and ADRs that other teams read and reference.",
+"Own one cross-team technical problem end to end (for example the AI evaluation standard or AI observability).",
+"Make others better: mentoring, teaching-style code reviews, short internal talks.",
+"Raise operational maturity: SLOs, alerts that matter, blameless postmortems.",
+"Translate technology into business terms: € saved, risk reduced, customer impact.",
+"Send your manager a short monthly update of impact; ask for staff-level scope explicitly.",
+"Say no with an alternative; make trade-offs explicit in writing.",
+"Run or facilitate an architecture review for another team's design."];
+const GT=[
+"Pick two lighthouse topics: AI evaluation and cost, and event-driven reliability.",
+"Write the internal guide or wiki page for each topic, and keep it current.",
+"Hold office hours every two weeks for questions on those topics.",
+"Build something reusable: for example a Spring Boot starter for LLM metering and tracing.",
+"Answer questions in team channels quickly and link to your guides.",
+"Give one talk per quarter, internally or at a meetup.",
+"Keep a decision log so people come to you for the history and reasons."];
+
+const QA=[
+["Quantum teleportation","Moves a qubit's state using entanglement plus two classical bits; the basis of quantum networks."],
+["Superdense coding","Sends two classical bits with one qubit, using shared entanglement."],
+["Deutsch–Jozsa","Decides whether a function is constant or balanced in one query; the first clean demonstration of interference."],
+["Bernstein–Vazirani","Finds a hidden bit string in one query instead of n."],
+["Simon's algorithm","Finds a hidden period exponentially faster than classical; the idea that inspired Shor."],
+["Grover's search and amplitude amplification","Unstructured search in about √N steps; speeds up many algorithms quadratically. Your thesis."],
+["Quantum counting","Grover plus phase estimation: counts how many items are marked."],
+["Quantum Fourier transform","Changes basis so that hidden periods show up as peaks."],
+["Quantum phase estimation","Reads out the eigenvalue phase of an operation; the core of Shor and chemistry algorithms."],
+["Shor's algorithm","Factors integers and computes discrete logs efficiently; threatens RSA and ECC."],
+["Amplitude estimation","Quadratic speed-up for Monte Carlo estimates; studied in finance."],
+["Quantum walks","Quantum version of random walks; basis of several search and graph algorithms."],
+["HHL (linear systems)","Solves linear systems in special cases; know its strong caveats (input and output bottlenecks)."],
+["VQE (variational quantum eigensolver)","Hybrid loop that estimates molecular ground-state energies on noisy hardware."],
+["QAOA","Hybrid algorithm for combinatorial optimisation such as Max-Cut."],
+["Boson sampling","Photonic sampling task believed hard for classical computers; used in advantage experiments."],
+["BB84 quantum key distribution","Secure key exchange where eavesdropping disturbs the photons; already deployed in fibre networks."],
+["Error-correcting codes","Bit-flip and phase-flip codes, Shor's 9-qubit code, the surface code; logical vs physical qubits."]];
+const QT=[
+"Qiskit (IBM): circuits, simulators, running on real IBM hardware.",
+"PennyLane (Xanadu): differentiable and variational circuits, many hardware back-ends.",
+"Perceval (Quandela): photonic circuits with beam splitters and phase shifters; run on photonic cloud hardware.",
+"Linear algebra fluency: write any small circuit's matrix and state vector by hand.",
+"Python and NumPy for notebooks; JupyterLab.",
+"Post-quantum cryptography in Java (ML-KEM, ML-DSA): your bridge between both tracks."];
+
+function li(id,html){return `<li><label><input type="checkbox" class="ckb" id="${id}"${S.c[id]?' checked':''}><span>${html}</span></label></li>`;}
+const KN={S:"Study",B:"Build",M:"Measure",L:"Staff"};
+function itemA(s){const k=s.slice(0,1),t=s.slice(2);return `<span class="k k${k}">${KN[k]}</span>${t}`;}
+
+const start=new Date(2026,11,21);
+const today=new Date();today.setHours(0,0,0,0);
+let cur=Math.floor((today-start)/(7*864e5))+1;if(cur<1)cur=1;if(cur>14)cur=14;
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+
+document.getElementById('weeks').innerHTML=W.map((w,x)=>{
+const n=x+1,s=new Date(start.getTime()+x*7*864e5),e=new Date(s.getTime()+6*864e5);
+return `<details class="wk${n===cur?' cur':''}" id="wk${n}"${n===cur?' open':''}>
+<summary><span class="wn">Week ${n}${n===cur?' · this week':''}</span><span class="wd">${fmt(s)} – ${fmt(e)}</span><span class="wc" id="wc${n}"></span><span class="wt"><span class="tag">Java &amp; AI</span>${w.a} <br><span class="tag tq">Quantum</span>${w.q}</span></summary>
+<div class="cols"><div class="col"><h4>Java &amp; AI platform · about 9 h</h4><ul class="ck">${w.A.map((s,i)=>li(`w${n}a${i}`,itemA(s))).join('')}</ul></div>
+<div class="col q"><h4>Quantum · about 4 h</h4><ul class="ck">${w.Q.map((s,i)=>li(`w${n}q${i}`,s)).join('')}</ul></div></div>
+<div class="notes"><label for="n${n}">Notes for week ${n}</label><textarea id="n${n}" data-n="${n}" rows="2"></textarea></div>
+</details>`;}).join('');
+
+const RT=["Not yet","Basic","Working","Expert"];
+document.getElementById('groups').innerHTML=C.map(g=>`<div class="grp" id="g-${g.k}">
+<div class="grp-h"><h3>${g.t}</h3><span class="gc" id="gc-${g.k}"></span>
+<span class="rate"><label for="r-${g.k}">Self-rating</label><select id="r-${g.k}" data-r="${g.k}">${RT.map((r,i)=>`<option value="${i}"${(S.r[g.k]|0)===i?' selected':''}>${r}</option>`).join('')}</select></span></div>
+<p class="mut small">${g.d}</p>
+<div class="${g.w?'g2':''}"><ul class="ck">${g.i.map((t,i)=>li(`c-${g.k}-${i}`,t)).join('')}</ul>
+${g.w?`<div class="side"><h4>Watch out for</h4><ul>${g.w.map(x=>`<li>${x}</li>`).join('')}</ul><h4>How to model it</h4><p>${g.m}</p></div>`:''}</div></div>`).join('');
+
+document.getElementById('staffck').innerHTML=ST.map((t,i)=>li(`st${i}`,t)).join('');
+document.getElementById('goto').innerHTML=GT.map((t,i)=>li(`gt${i}`,t)).join('');
+document.getElementById('qalist').innerHTML=QA.map((a,i)=>li(`qa${i}`,`<b>${a[0]}</b>: ${a[1]}`)).join('');
+document.getElementById('qtools').innerHTML=QT.map((t,i)=>li(`qt${i}`,t)).join('');
+
+const LAT=[["Gateway and auth",50],["Input guardrails",100],["Query embedding",60],["Hybrid search",120],["Rerank",250],["LLM time to first token",900],["Generation (streamed)",2200],["Output guardrails",150],["Slack",170]];
+document.getElementById('lat').innerHTML=LAT.map(r=>`<div class="lr${r[1]>=900?' big':''}"><span>${r[0]}</span><span class="lb"><i style="width:${r[1]/2200*100}%"></i></span><b>${r[1].toLocaleString('en-GB')} ms</b></div>`).join('')+`<div class="lr"><span><b>Total p95</b></span><span></span><b>4,000 ms</b></div>`;
+
+for(const t of document.querySelectorAll('textarea[data-n]')){t.value=S.n[t.dataset.n]||'';}
+
+function refresh(){
+const all=[...document.querySelectorAll('.ckb')];const done=all.filter(c=>c.checked).length;
+document.getElementById('pct').textContent=Math.round(done/all.length*100)+'%';
+document.getElementById('cnt').textContent=`${done} of ${all.length} tasks done`;
+document.getElementById('wkpos').textContent=today<start?'Starts Mon 21 Dec':`Week ${cur} of 14`;
+let strip='';
+for(let n=1;n<=14;n++){const b=[...document.querySelectorAll(`#wk${n} .ckb`)],d=b.filter(c=>c.checked).length,p=b.length?d/b.length*100:0;
+const el=document.getElementById('wc'+n);el.textContent=`${d}/${b.length}`;document.getElementById('wk'+n).classList.toggle('done',d===b.length&&b.length>0);
+strip+=`<a href="#wk${n}" data-w="${n}" class="${n===cur?'now':''}" aria-label="Week ${n}: ${Math.round(p)}% done"><span class="tr"><span class="fl" style="height:${p}%"></span></span>${n}</a>`;}
+document.getElementById('strip').innerHTML=strip;
+for(const g of C){const b=[...document.querySelectorAll(`#g-${g.k} .ckb`)];document.getElementById('gc-'+g.k).textContent=`${b.filter(c=>c.checked).length} of ${b.length}`;}
+const w=W[cur-1],bA=[...document.querySelectorAll(`#wk${cur} .ckb`)];
+document.getElementById('nowbody').innerHTML=`<p style="margin:0 0 6px"><span class="tag">Java &amp; AI</span>${w.a}</p><p style="margin:0 0 6px"><span class="tag tq">Quantum</span>${w.q}</p><p style="margin:0"><b>${bA.filter(c=>c.checked).length} of ${bA.length}</b> tasks done this week · <a href="#wk${cur}">open week ${cur}</a></p>`;
+}
+
+document.addEventListener('change',e=>{
+const t=e.target;
+if(t.classList&&t.classList.contains('ckb')){if(t.checked)S.c[t.id]=1;else delete S.c[t.id];save();refresh();}
+if(t.dataset&&t.dataset.r){S.r[t.dataset.r]=+t.value;save();}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.n){S.n[t.dataset.n]=t.value;save();}});
+document.addEventListener('click',e=>{
+const a=e.target.closest&&e.target.closest('a[href^="#wk"]');
+if(a){const d=document.getElementById(a.getAttribute('href').slice(1));if(d)d.open=true;}
+const c=e.target.closest&&e.target.closest('button.copy');
+if(c){const src=document.getElementById(c.dataset.copy);navigator.clipboard.writeText(src.textContent).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent=c.dataset.copy==='adr'?'Copy template':'Copy code',1500);}).catch(()=>{c.textContent='Copy blocked: select the text instead';});}
+});
+document.getElementById('openall').onclick=()=>document.querySelectorAll('.wk').forEach(d=>d.open=true);
+document.getElementById('closeall').onclick=()=>document.querySelectorAll('.wk').forEach(d=>d.open=false);
+document.getElementById('gonow').onclick=()=>{const d=document.getElementById('wk'+cur);d.open=true;d.scrollIntoView({block:'start'});};
+
+const msg=document.getElementById('bmsg');
+document.getElementById('bcopy').onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));navigator.clipboard.writeText(code).then(()=>msg.textContent='Backup code copied. Paste it into this page on your other device.').catch(()=>{document.getElementById('bin').value=code;msg.textContent='Copying was blocked, so the code is in the box above: select it and copy it by hand.';});};
+document.getElementById('bload').onclick=()=>{try{const v=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('bin').value.trim()))));if(!v||typeof v!=='object'||!v.c)throw 0;S={c:v.c||{},n:v.n||{},r:v.r||{}};save();applyState();msg.textContent='Progress loaded.';}catch(err){msg.textContent='That code could not be read. Copy the whole code and try again.';}};
+const rb=document.getElementById('breset');
+rb.onclick=()=>{if(rb.dataset.arm){S={c:{},n:{},r:{}};save();applyState();msg.textContent='All progress cleared.';rb.textContent='Clear all progress';delete rb.dataset.arm;}else{rb.dataset.arm=1;rb.textContent='Press again to confirm';setTimeout(()=>{if(rb.dataset.arm){delete rb.dataset.arm;rb.textContent='Clear all progress';}},4000);}};
+function applyState(){
+for(const c of document.querySelectorAll('.ckb'))c.checked=!!S.c[c.id];
+for(const t of document.querySelectorAll('textarea[data-n]'))t.value=S.n[t.dataset.n]||'';
+for(const s of document.querySelectorAll('select[data-r]'))s.value=String(S.r[s.dataset.r]|0);
+refresh();}
+
+refresh();
+
+/* Grover simulator */
+const gb=document.getElementById('gbars'),gn=document.getElementById('gn'),glog=document.getElementById('glog');
+let N=8,amp=[],mk=0,steps=0;
+function optK(n){return Math.floor(Math.PI/(4*Math.asin(1/Math.sqrt(n))));}
+function draw(){
+gb.innerHTML=amp.map((a,i)=>{const h=Math.min(1,Math.abs(a))*100;return `<div class="gb${i===mk?' m':''}" title="Item ${i}: amplitude ${a.toFixed(3)}"><div class="u">${a>0?`<i style="height:${h}%"></i>`:''}</div><div class="d">${a<0?`<i style="height:${h}%"></i>`:''}</div></div>`;}).join('');
+document.getElementById('gm').textContent=mk;
+document.getElementById('gp').textContent=(amp[mk]**2*100).toFixed(1)+'%';
+document.getElementById('gk').textContent=steps;
+document.getElementById('go').textContent=optK(N);}
+function reset(){N=+gn.value;amp=Array(N).fill(0);amp[0]=1;mk=Math.floor(Math.random()*N);steps=0;glog.textContent=`All ${N} items start in state 0 (item 0 has amplitude 1). Press Superposition.`;draw();}
+function had(){amp=Array(N).fill(1/Math.sqrt(N));steps=0;glog.textContent=`Hadamard on every qubit: each of the ${N} items has amplitude 1/√${N} ≈ ${(1/Math.sqrt(N)).toFixed(3)}, so a ${(100/N).toFixed(1)}% chance each.`;draw();}
+function orc(){amp[mk]=-amp[mk];glog.textContent=`Oracle: the marked item's sign is flipped. Its probability is unchanged, but the average amplitude dropped.`;draw();}
+function dif(){const m=amp.reduce((s,a)=>s+a,0)/N;amp=amp.map(a=>2*m-a);glog.textContent=`Diffusion: every amplitude reflected around the average (${m.toFixed(3)}). The marked item grows; the others shrink.`;draw();}
+function step(){if(Math.abs(amp.reduce((s,a)=>s+a*a,0)-1)>1e-6||amp[0]===1&&amp.slice(1).every(a=>a===0)){had();}
+amp[mk]=-amp[mk];const m=amp.reduce((s,a)=>s+a,0)/N;amp=amp.map(a=>2*m-a);steps++;
+const k=optK(N);glog.textContent=steps<k?`Step ${steps}: keep going, optimal is ${k}.`:steps===k?`Step ${steps}: optimal. Measure now for the best chance.`:`Step ${steps}: past the optimum. The state has rotated beyond the marked item, so the probability falls.`;draw();}
+document.getElementById('gh').onclick=had;
+document.getElementById('gor').onclick=()=>{orc();};
+document.getElementById('gdi').onclick=()=>{dif();steps++;draw();};
+document.getElementById('gst').onclick=step;
+document.getElementById('gre').onclick=reset;
+gn.onchange=reset;
+reset();
+
+addEventListener('claude:export',e=>{const rows=[...document.querySelectorAll('.ckb')].map(c=>({Item:c.nextElementSibling.textContent,Done:c.checked?'yes':'no'}));e.detail.setRows('#weeks',rows);});
+}
+</script>
+</body>
+</html>
