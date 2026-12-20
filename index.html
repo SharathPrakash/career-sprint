@@ -440,14 +440,12 @@ sum(rate(llm_cost_eur_total[5m]))
 
 <section class="band" id="april"><div class="in">
 <h2>April onward: turn the work into offers</h2>
-<p class="small mut">Salary details are hidden. Press the button to show them; they're hidden again every time the page loads.</p>
-<button type="button" class="salbtn" id="salbtn" aria-pressed="false">Show salary details</button>
-<div class="two" id="salzone">
+<div class="two">
 <div>
 <h3>Java &amp; AI platform (main path)</h3>
 <ul>
 <li>Apply to 20–30 roles: senior or staff backend, AI platform engineer, ML platform engineer.</li>
-<li class="sal">Target: <b>€88–95k</b> for senior at strong product companies; <b>€100k+</b> for staff or big tech. Don't state your current €71k first; give your target.</li>
+<li>Target: senior roles at strong product companies or big tech companies.</li>
 <li>Lead with your capstone, cost-per-request dashboard and eval gate. Few candidates can show all three.</li>
 <li>Optional later: iSAQB CPSA-Advanced (builds on your CPSA-F and carries weight in Germany), or AWS Solutions Architect Professional.</li>
 </ul>
@@ -457,12 +455,10 @@ sum(rate(llm_cost_eur_total[5m]))
 <ul>
 <li>Photonic first: Q.ANT, Quandela, QuiX Quantum, ORCA, Xanadu, PsiQuantum, Pixel Photonics.</li>
 <li>Others: IQM, planqc, IBM (Ehningen), HQS, Kipu Quantum, DLR Quantum Computing Initiative, Fraunhofer, consultancies with quantum teams.</li>
-<li>Apply as a <b>quantum software / platform engineer</b>: your Java, cloud and API skills plus your Grover portfolio.</li>
-<li class="sal">Floor: about €80k unless the equity is compelling.</li>
-</ul>
+<li>Apply as a <b>quantum software / platform engineer</b>: your Java, cloud and API skills plus your Grover portfolio.</li></ul>
 </div>
 </div>
-<p class="small mut">Company lists, and the salary figures once shown, are estimates as of mid-2026; check current openings and pay bands.</p>
+<p class="small mut">Company lists are as of mid-2026; check current openings.</p>
 </div></section>
 
 <section class="band" id="backup" style="background:var(--card)"><div class="in">
@@ -874,9 +870,6 @@ document.getElementById('gre').onclick=reset;
 gn.onchange=reset;
 reset();
 
-/* Salary reveal (never remembered, hidden on every load) */
-const sb=document.getElementById('salbtn'),sz=document.getElementById('salzone');
-sb.onclick=()=>{const on=sz.classList.toggle('salshow');sb.textContent=on?'Hide salary details':'Show salary details';sb.setAttribute('aria-pressed',String(on));};
 
 /* Highlight the active section tab */
 const navLinks=[...document.querySelectorAll('nav a')];
